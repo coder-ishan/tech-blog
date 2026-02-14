@@ -5,9 +5,19 @@ export default function Home() {
   const allPostsData = getSortedPostsData();
 
   return (
-    <section className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold mb-8">Blog</h1>
-      <div>
+    <section style={{ maxWidth: 'var(--max-width)', margin: '0 auto' }}>
+      <h1
+        className="text-5xl font-bold mb-12"
+        style={{
+          color: 'var(--color-text-primary)',
+          fontFamily: 'var(--font-heading)',
+          letterSpacing: 'var(--letter-spacing-heading)',
+          lineHeight: 'var(--line-height-heading)',
+        }}
+      >
+        Blog
+      </h1>
+      <div className="space-y-6">
         {allPostsData.map(({ id, date, title, excerpt, readTime }) => (
           <BlogPostCard
             key={id}
