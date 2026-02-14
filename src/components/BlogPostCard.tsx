@@ -12,7 +12,7 @@ const BlogPostCard = ({ id, title, date, excerpt, readTime }: BlogPostCardProps)
   return (
     <Link
       href={`/posts/${id}`}
-      className="block mb-8 p-6 hover:opacity-90"
+      className="block p-8 hover:opacity-90 transition-all"
       style={{
         backgroundColor: 'var(--color-surface)',
         borderRadius: 'var(--border-radius)',
@@ -21,16 +21,18 @@ const BlogPostCard = ({ id, title, date, excerpt, readTime }: BlogPostCardProps)
       }}
     >
       <h2
-        className="text-2xl font-bold mb-2"
+        className="text-3xl font-bold mb-3"
         style={{
           color: 'var(--color-text-primary)',
           fontFamily: 'var(--font-heading)',
+          letterSpacing: 'var(--letter-spacing-heading)',
+          lineHeight: 'var(--line-height-heading)',
         }}
       >
         {title}
       </h2>
       <div
-        className="flex items-center mb-2"
+        className="flex items-center mb-4 text-sm"
         style={{
           color: 'var(--color-text-secondary)',
           fontFamily: 'var(--font-ui)',
@@ -41,9 +43,11 @@ const BlogPostCard = ({ id, title, date, excerpt, readTime }: BlogPostCardProps)
         <span>{readTime}</span>
       </div>
       <p
+        className="text-base leading-relaxed"
         style={{
           color: 'var(--color-text-secondary)',
           fontFamily: 'var(--font-body)',
+          lineHeight: 'var(--line-height-body)',
         }}
       >
         {excerpt}
