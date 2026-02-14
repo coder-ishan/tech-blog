@@ -1,0 +1,59 @@
+/* Full Terminal - Pure monospace */
+[data-typography="full-terminal"] {
+  --theme-font-heading: var(--font-jetbrains-mono);
+  --theme-font-body: var(--font-jetbrains-mono);
+  --theme-font-ui: var(--font-jetbrains-mono);
+  --theme-font-code: var(--font-jetbrains-mono);
+  --theme-line-height-body: 1.7;
+  --theme-line-height-heading: 1.3;
+  --theme-letter-spacing-body: 0.02em;
+  --theme-letter-spacing-heading: 0.02em;
+}
+
+/* Hybrid Modern - Mono headings, sans body */
+[data-typography="hybrid"] {
+  --theme-font-heading: var(--font-space-mono);
+  --theme-font-body: var(--font-inter);
+  --theme-font-ui: var(--font-space-mono);
+  --theme-font-code: var(--font-jetbrains-mono);
+  --theme-line-height-body: 1.6;
+  --theme-line-height-heading: 1.2;
+  --theme-letter-spacing-body: normal;
+  --theme-letter-spacing-heading: 0.01em;
+}
+
+/* Accent Only - Sans primary, mono accents */
+[data-typography="accent"] {
+  --theme-font-heading: var(--font-inter);
+  --theme-font-body: var(--font-inter);
+  --theme-font-ui: var(--font-space-mono);
+  --theme-font-code: var(--font-jetbrains-mono);
+  --theme-line-height-body: 1.6;
+  --theme-line-height-heading: 1.2;
+  --theme-letter-spacing-body: normal;
+  --theme-letter-spacing-heading: normal;
+}
+
+/* Variable Mix - Strategic mono/sans placement */
+[data-typography="variable"] {
+  --theme-font-heading: var(--font-space-mono);
+  --theme-font-body: var(--font-inter);
+  --theme-font-ui: var(--font-space-mono);
+  --theme-font-code: var(--font-jetbrains-mono);
+  --theme-line-height-body: 1.6;
+  --theme-line-height-heading: 1.3;
+  --theme-letter-spacing-body: normal;
+  --theme-letter-spacing-heading: 0.01em;
+}
+
+/* Map to semantic variables */
+:root {
+  --font-heading: var(--theme-font-heading);
+  --font-body: var(--theme-font-body);
+  --font-ui: var(--theme-font-ui);
+  --font-code: var(--theme-font-code);
+  --line-height-body: var(--theme-line-height-body);
+  --line-height-heading: var(--theme-line-height-heading);
+  --letter-spacing-body: var(--theme-letter-spacing-body);
+  --letter-spacing-heading: var(--theme-letter-spacing-heading);
+}

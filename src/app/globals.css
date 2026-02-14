@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import '../styles/themes/colors.css';
+@import '../styles/themes/typography.css';
 
 :root {
   --background: #ffffff;
