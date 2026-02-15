@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <section style={{ maxWidth: 'var(--max-width)', margin: '0 auto' }}>
       <h1
-        className="text-5xl font-bold mb-12"
+        className="text-3xl sm:text-4xl font-bold mb-8 terminal-cursor"
         style={{
           color: 'var(--color-text-primary)',
           fontFamily: 'var(--font-heading)',
@@ -17,16 +17,20 @@ export default function Home() {
       >
         Blog
       </h1>
-      <div className="space-y-6">
-        {allPostsData.map(({ id, date, title, excerpt, readTime }) => (
-          <BlogPostCard
+      <div className="space-y-4">
+        {allPostsData.map(({ id, date, title, excerpt, readTime }, index) => (
+          <div
             key={id}
-            id={id}
-            date={date}
-            title={title}
-            excerpt={excerpt}
-            readTime={readTime}
-          />
+            className={`fade-in-up stagger-${Math.min(index + 1, 6)}`}
+          >
+            <BlogPostCard
+              id={id}
+              date={date}
+              title={title}
+              excerpt={excerpt}
+              readTime={readTime}
+            />
+          </div>
         ))}
       </div>
     </section>
