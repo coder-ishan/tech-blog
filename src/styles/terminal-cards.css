@@ -1,0 +1,114 @@
+/* Terminal-style blog card layout */
+
+.terminal-prompt-card {
+  display: block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><text y="14" style="font-size:14px;font-family:monospace;fill:rgb(0,255,65)">█</text></svg>') 8 8, pointer;
+  padding: 0.75rem 0;
+}
+
+.terminal-prompt-card:hover {
+  background-color: rgba(0, 255, 65, 0.05);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+
+.terminal-prompt-card:hover .divider {
+  opacity: 0.5;
+}
+
+/* Prompt line - command row */
+.prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  line-height: 1.6;
+  margin-bottom: 0.25rem;
+}
+
+.prompt {
+  color: var(--color-primary);
+  font-family: var(--font-ui);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  flex-grow: 1;
+  font-size: 0.875rem; /* text-sm */
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 1rem; /* text-base */
+  }
+}
+
+.metadata {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.badge {
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.75rem; /* text-xs */
+}
+
+@media (min-width: 640px) {
+  .badge {
+    font-size: 0.875rem; /* text-sm */
+  }
+}
+
+/* Excerpt line - tree style */
+.excerpt-line {
+  display: flex;
+  gap: 0.5rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.tree-char {
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  flex-shrink: 0;
+}
+
+.excerpt-text {
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.75rem; /* text-xs */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .excerpt-text {
+    font-size: 0.875rem; /* text-sm */
+  }
+}
+
+/* Divider line */
+.divider {
+  color: var(--color-border);
+  opacity: 0.3;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1;
+  user-select: none;
+  transition: opacity 0.3s ease;
+  overflow: hidden;
+  white-space: nowrap;
+}

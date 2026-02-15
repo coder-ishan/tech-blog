@@ -1,0 +1,34 @@
+/* Smooth theme transitions */
+* {
+  transition-property: background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
+}
+
+/* Don't transition fonts (looks weird) */
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, div {
+  transition-property: background-color, color, border-color, box-shadow, opacity;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms;
+  }
+}
+
+/* Quick switch button specific transitions */
+.theme-quick-switch {
+  transition: all 150ms ease;
+}
+
+/* Settings panel transitions */
+.theme-settings-panel {
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+
+.theme-settings-backdrop {
+  transition: opacity 300ms ease, backdrop-filter 300ms ease;
+}
