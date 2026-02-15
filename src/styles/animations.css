@@ -1,0 +1,304 @@
+/* Terminal-themed animations */
+
+/* CRT Scan line effect */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Typing reveal animation */
+@keyframes typeIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Text glitch effect */
+@keyframes glitch {
+  0% {
+    text-shadow:
+      0 0 10px var(--color-primary),
+      0 0 20px var(--color-primary);
+  }
+  25% {
+    text-shadow:
+      -2px 0 var(--color-primary),
+      2px 0 var(--color-secondary),
+      0 0 10px var(--color-primary);
+  }
+  50% {
+    text-shadow:
+      0 0 10px var(--color-primary),
+      0 0 20px var(--color-primary);
+  }
+  75% {
+    text-shadow:
+      2px 0 var(--color-primary),
+      -2px 0 var(--color-secondary),
+      0 0 10px var(--color-primary);
+  }
+  100% {
+    text-shadow:
+      0 0 10px var(--color-primary),
+      0 0 20px var(--color-primary);
+  }
+}
+
+/* Phosphor glow pulse - subtle */
+@keyframes phosphorGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 3px rgba(0, 255, 65, 0.3),
+      0 0 6px rgba(0, 255, 65, 0.2);
+  }
+  50% {
+    text-shadow:
+      0 0 5px rgba(0, 255, 65, 0.4),
+      0 0 8px rgba(0, 255, 65, 0.3);
+  }
+}
+
+/* Fade in from bottom */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Flicker effect for CRT */
+@keyframes flicker {
+  0% {
+    opacity: 0.97;
+  }
+  5% {
+    opacity: 0.95;
+  }
+  10% {
+    opacity: 0.98;
+  }
+  15% {
+    opacity: 0.96;
+  }
+  20% {
+    opacity: 0.99;
+  }
+  25% {
+    opacity: 0.97;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Border glow effect - subtle */
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: var(--color-border);
+    box-shadow:
+      0 0 3px rgba(0, 255, 65, 0.2),
+      inset 0 0 2px rgba(0, 255, 65, 0.1);
+  }
+  50% {
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 6px rgba(0, 255, 65, 0.3),
+      inset 0 0 4px rgba(0, 255, 65, 0.2);
+  }
+}
+
+/* Text reveal with typing effect */
+@keyframes revealText {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Utility classes for animations */
+.terminal-cursor::after {
+  content: '▎';
+  animation: blink 1s step-end infinite;
+  color: var(--color-primary);
+  opacity: 0.4;
+  margin-left: 2px;
+}
+
+.terminal-glow {
+  animation: phosphorGlow 3s ease-in-out infinite;
+}
+
+.terminal-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stagger delays for list items */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Scanline overlay - apply to body or main container */
+.terminal-scanline::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 255, 65, 0.02) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: scanline 8s linear infinite;
+  opacity: 0.5;
+}
+
+/* CRT curvature effect (subtle) */
+.terminal-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glitch effect on hover */
+.terminal-glitch:hover {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* Card hover with subtle glow */
+.terminal-card {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.terminal-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 8px rgba(0, 255, 65, 0.2),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: rgba(0, 255, 65, 0.5);
+}
+
+.terminal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--color-primary),
+    transparent 50%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.terminal-card:hover::before {
+  opacity: 0.05;
+}
+
+/* Boot sequence animation */
+@keyframes bootSequence {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 0.5;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.boot-sequence {
+  animation: bootSequence 1s ease-out;
+}
+
+/* Matrix rain effect (optional overlay) */
+@keyframes matrixRain {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
