@@ -271,24 +271,20 @@
   opacity: 0.05;
 }
 
-/* Boot sequence animation */
-@keyframes bootSequence {
+/* Page transition animation - smooth slide */
+@keyframes pageSlide {
   0% {
     opacity: 0;
-    filter: blur(10px);
-  }
-  50% {
-    opacity: 0.5;
-    filter: blur(5px);
+    transform: translateX(20px);
   }
   100% {
     opacity: 1;
-    filter: blur(0);
+    transform: translateX(0);
   }
 }
 
 .boot-sequence {
-  animation: bootSequence 1s ease-out;
+  animation: pageSlide 0.4s ease-out;
 }
 
 /* Matrix rain effect (optional overlay) */
