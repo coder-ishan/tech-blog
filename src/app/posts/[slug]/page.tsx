@@ -7,7 +7,7 @@ type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
   const posts = getSortedPostsData();
-  return posts.map((post) => ({ slug: post.id }));
+  return posts.map((post) => ({ slug: String(post.id) }));
 }
 
 export async function generateMetadata({ params }: { params: Params }) {

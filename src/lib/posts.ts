@@ -20,7 +20,6 @@ export function getSortedPostsData(): PostData[] {
     .filter((fileName) => fileName.endsWith('.md'))
     .map((fileName) => {
       // Remove ".md" from file name to get id
-      const id = fileName.replace(/\.md$/, '');
 
       // Read markdown file as string
       const fullPath = path.join(postsDirectory, fileName);
@@ -31,7 +30,7 @@ export function getSortedPostsData(): PostData[] {
 
       // Combine the data with the id
       return {
-        id,
+        id: matterResult.data.id,
         title: matterResult.data.title,
         date: matterResult.data.date,
         excerpt: matterResult.data.excerpt,
@@ -39,30 +38,29 @@ export function getSortedPostsData(): PostData[] {
       };
     });
 
-  // Sort posts by date
-  return allPostsData.sort((a, b) => {
-    if (a.date < b.date) {
-      return 1;
-    } else {
-      return -1;
-    }
-  });
+  // Sort posts by id descending (higher id = newer = top)
+  return allPostsData.sort((a, b) => Number(b.id) - Number(a.id));
 }
 
 export function getPostData(id: string): PostData {
-  const fullPath = path.join(postsDirectory, `${id}.md`);
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
+  const fileNames = fs.readdirSync(postsDirectory).filter((f) => f.endsWith('.md'));
 
-  // Use gray-matter to parse the post metadata section
-  const matterResult = matter(fileContents);
+  for (const fileName of fileNames) {
+    const fullPath = path.join(postsDirectory, fileName);
+    const fileContents = fs.readFileSync(fullPath, 'utf8');
+    const matterResult = matter(fileContents);
 
-  // Combine the data with the id
-  return {
-    id,
-    content: matterResult.content,
-    title: matterResult.data.title,
-    date: matterResult.data.date,
-    excerpt: matterResult.data.excerpt,
-    readTime: matterResult.data.readTime || '5 min read',
-  };
+    if (String(matterResult.data.id) === id) {
+      return {
+        id,
+        content: matterResult.content,
+        title: matterResult.data.title,
+        date: matterResult.data.date,
+        excerpt: matterResult.data.excerpt,
+        readTime: matterResult.data.readTime || '5 min read',
+      };
+    }
+  }
+
+  throw new Error(`Post with id "${id}" not found`);
 }

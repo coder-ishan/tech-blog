@@ -6,6 +6,9 @@ export default function Home() {
 
   return (
     <section style={{ maxWidth: 'var(--max-width)', margin: '0 auto' }}>
+      <p className="post-nav" style={{ marginBottom: '1rem' }}>
+        <span className="prompt">&gt;</span> ls
+      </p>
       <h1
         className="text-3xl sm:text-4xl font-bold mb-8 terminal-cursor"
         style={{
