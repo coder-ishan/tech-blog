@@ -26,7 +26,7 @@ const Header = () => {
             textShadow: '0 0 4px rgba(0, 255, 65, 0.3)',
           }}
         >
-          &gt; MyBlog_
+          &gt; coder-ishan-blog_
         </Link>
 
         <nav className="flex items-center gap-3 sm:gap-4">

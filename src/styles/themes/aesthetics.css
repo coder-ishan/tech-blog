@@ -1,6 +1,6 @@
 /* Terminal Aesthetics - Compact & Focused */
 :root {
-  --theme-max-width: 720px;
+  --theme-max-width: 960px;
   --theme-spacing: 2rem;
   --theme-border-radius: 0.5rem;
   --theme-border-width: 1px;
