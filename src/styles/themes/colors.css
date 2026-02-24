@@ -11,7 +11,7 @@
   --theme-success: #00aa00;
   --theme-hover-bg: rgba(0, 170, 0, 0.08);
   --theme-shadow: 0 0 15px rgba(0, 170, 0, 0.15);
-  
+
   /* Map theme colors to semantic variables */
   --color-bg: var(--theme-bg);
   --color-surface: var(--theme-surface);
