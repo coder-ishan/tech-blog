@@ -1,47 +1,15 @@
-/* Minimal & Modern */
-[data-aesthetic="minimal"] {
-  --theme-max-width: 900px;
-  --theme-spacing: 6rem;
-  --theme-border-radius: 0.5rem;
-  --theme-border-width: 0px;
-  --theme-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --theme-card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
-/* Vibrant & Creative */
-[data-aesthetic="vibrant"] {
-  --theme-max-width: 800px;
-  --theme-spacing: 4rem;
-  --theme-border-radius: 0.75rem;
-  --theme-border-width: 2px;
-  --theme-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  --theme-card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-/* Professional & Editorial */
-[data-aesthetic="editorial"] {
-  --theme-max-width: 700px;
-  --theme-spacing: 2.5rem;
-  --theme-border-radius: 0.25rem;
-  --theme-border-width: 1px;
-  --theme-card-shadow: none;
-  --theme-card-hover-shadow: none;
-}
-
-/* Technical & Developer-focused */
-[data-aesthetic="technical"] {
-  --theme-max-width: 1000px;
-  --theme-spacing: 4rem;
-  --theme-border-radius: 0.25rem;
-  --theme-border-width: 1px;
-  --theme-card-shadow: var(--shadow);
-  --theme-card-hover-shadow: var(--shadow);
-}
-
-/* Map to semantic variables */
+/* Terminal Aesthetics - Compact & Focused */
 :root {
+  --theme-max-width: 720px;
+  --theme-spacing: 2rem;
+  --theme-border-radius: 0.5rem;
+  --theme-border-width: 1px;
+  --theme-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --theme-card-hover-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  /* Map to semantic variables */
   --max-width: var(--theme-max-width);
-  --spacing: var(--theme-spacing);
+  --content-spacing: var(--theme-spacing);
   --border-radius: var(--theme-border-radius);
   --border-width: var(--theme-border-width);
   --card-shadow: var(--theme-card-shadow);
