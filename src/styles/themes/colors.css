@@ -1,5 +1,33 @@
-/* Dark Hacker - Neon Matrix */
-[data-color-scheme="dark-hacker"] {
+/* Light Mode - Hacker Terminal Light */
+:root {
+  --theme-bg: #f0f4f0;
+  --theme-surface: #ffffff;
+  --theme-primary: #00aa00;
+  --theme-secondary: #0088cc;
+  --theme-text-primary: #1a3a1a;
+  --theme-text-secondary: #2d5a2d;
+  --theme-border: rgba(0, 170, 0, 0.3);
+  --theme-danger: #cc0000;
+  --theme-success: #00aa00;
+  --theme-hover-bg: rgba(0, 170, 0, 0.08);
+  --theme-shadow: 0 0 15px rgba(0, 170, 0, 0.15);
+
+  /* Map theme colors to semantic variables */
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-primary: var(--theme-primary);
+  --color-secondary: var(--theme-secondary);
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-border: var(--theme-border);
+  --color-danger: var(--theme-danger);
+  --color-success: var(--theme-success);
+  --color-hover-bg: var(--theme-hover-bg);
+  --shadow: var(--theme-shadow);
+}
+
+/* Dark Mode - Neon Matrix */
+.dark {
   --theme-bg: #0a0e0a;
   --theme-surface: #0f1410;
   --theme-primary: #00ff41;
@@ -11,84 +39,4 @@
   --theme-success: #00ff41;
   --theme-hover-bg: rgba(0, 255, 65, 0.1);
   --theme-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
-}
-
-/* Dracula/Monokai - Vibrant Purples */
-[data-color-scheme="dracula"] {
-  --theme-bg: #1e1f29;
-  --theme-surface: #282a36;
-  --theme-primary: #bd93f9;
-  --theme-secondary: #ff79c6;
-  --theme-accent: #ffb86c;
-  --theme-text-primary: #f8f8f2;
-  --theme-text-secondary: #6272a4;
-  --theme-border: #44475a;
-  --theme-danger: #ff5555;
-  --theme-success: #50fa7b;
-  --theme-hover-bg: rgba(189, 147, 249, 0.1);
-  --theme-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Nord/Arctic - Cool Blues */
-[data-color-scheme="nord"] {
-  --theme-bg: #2e3440;
-  --theme-surface: #3b4252;
-  --theme-primary: #88c0d0;
-  --theme-secondary: #81a1c1;
-  --theme-accent: #5e81ac;
-  --theme-text-primary: #eceff4;
-  --theme-text-secondary: #d8dee9;
-  --theme-border: #4c566a;
-  --theme-danger: #bf616a;
-  --theme-success: #a3be8c;
-  --theme-hover-bg: rgba(136, 192, 208, 0.1);
-  --theme-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
-/* Solarized - Warm Amber */
-[data-color-scheme="solarized"] {
-  --theme-bg: #002b36;
-  --theme-surface: #073642;
-  --theme-primary: #b58900;
-  --theme-secondary: #cb4b16;
-  --theme-accent: #2aa198;
-  --theme-text-primary: #fdf6e3;
-  --theme-text-secondary: #93a1a1;
-  --theme-border: #586e75;
-  --theme-danger: #dc322f;
-  --theme-success: #859900;
-  --theme-hover-bg: rgba(181, 137, 0, 0.1);
-  --theme-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Tokyo Night - Modern Navy */
-[data-color-scheme="tokyo-night"] {
-  --theme-bg: #1a1b26;
-  --theme-surface: #24283b;
-  --theme-primary: #7aa2f7;
-  --theme-secondary: #bb9af7;
-  --theme-accent: #7dcfff;
-  --theme-text-primary: #c0caf5;
-  --theme-text-secondary: #9aa5ce;
-  --theme-border: #3b4261;
-  --theme-danger: #f7768e;
-  --theme-success: #9ece6a;
-  --theme-hover-bg: rgba(122, 162, 247, 0.1);
-  --theme-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-/* Map theme colors to semantic variables */
-:root {
-  --color-bg: var(--theme-bg);
-  --color-surface: var(--theme-surface);
-  --color-primary: var(--theme-primary);
-  --color-secondary: var(--theme-secondary);
-  --color-accent: var(--theme-accent, var(--theme-secondary));
-  --color-text-primary: var(--theme-text-primary);
-  --color-text-secondary: var(--theme-text-secondary);
-  --color-border: var(--theme-border);
-  --color-danger: var(--theme-danger);
-  --color-success: var(--theme-success);
-  --color-hover-bg: var(--theme-hover-bg);
-  --shadow: var(--theme-shadow);
 }

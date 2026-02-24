@@ -1,68 +1,59 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import ThemeToggleButton from './ThemeToggleButton';
-import ThemeQuickSwitch from './ThemeQuickSwitch';
-import ThemeSettings from './ThemeSettings';
 
 const Header = () => {
-  const [settingsOpen, setSettingsOpen] = useState(false);
-
   return (
-    <>
-      <header
-        className="py-4 px-8"
-        style={{
-          backgroundColor: 'var(--color-surface)',
-          borderBottom: `var(--border-width) solid var(--color-border)`,
-        }}
+    <header
+      className="py-4 px-4 sm:px-6 lg:px-8 slide-in-left"
+      style={{
+        backgroundColor: 'var(--color-surface)',
+        borderBottom: `var(--border-width) solid var(--color-border)`,
+        boxShadow: '0 2px 8px rgba(0, 255, 65, 0.1)',
+      }}
+    >
+      <div
+        className="mx-auto flex justify-between items-center"
+        style={{ maxWidth: 'var(--max-width)' }}
       >
-        <div
-          className="container mx-auto flex justify-between items-center"
-          style={{ maxWidth: 'var(--max-width)' }}
+        <Link
+          href="/"
+          className="text-base sm:text-lg font-bold terminal-glitch transition-all"
+          style={{
+            color: 'var(--color-text-primary)',
+            fontFamily: 'var(--font-heading)',
+            textShadow: '0 0 4px rgba(0, 255, 65, 0.3)',
+          }}
         >
+          &gt; MyBlog_
+        </Link>
+
+        <nav className="flex items-center gap-3 sm:gap-4">
           <Link
             href="/"
-            className="text-2xl font-bold hover:opacity-80"
+            className="hover:opacity-70 text-xs sm:text-sm transition-all"
             style={{
-              color: 'var(--color-text-primary)',
-              fontFamily: 'var(--font-heading)',
+              color: 'var(--color-text-secondary)',
+              fontFamily: 'var(--font-ui)',
             }}
           >
-            MyBlog
+            [ Home ]
           </Link>
-
-          <nav className="flex items-center gap-4">
-            <ThemeQuickSwitch />
-
-            <button
-              onClick={() => setSettingsOpen(true)}
-              className="text-xl hover:opacity-70"
-              aria-label="Open theme settings"
-              style={{ color: 'var(--color-text-secondary)' }}
-            >
-              ⚙
-            </button>
-
-            <Link
-              href="/about"
-              className="hover:opacity-70"
-              style={{
-                color: 'var(--color-text-secondary)',
-                fontFamily: 'var(--font-ui)',
-              }}
-            >
-              About
-            </Link>
-
-            <ThemeToggleButton />
-          </nav>
-        </div>
-      </header>
-
-      <ThemeSettings isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
-    </>
+          <Link
+            href="/about"
+            className="hover:opacity-70 text-xs sm:text-sm transition-all"
+            style={{
+              color: 'var(--color-text-secondary)',
+              fontFamily: 'var(--font-ui)',
+            }}
+          >
+            [ About ]
+          </Link>
+          <ThemeToggleButton />
+        </nav>
+      </div>
+    </header>
   );
 };
 
