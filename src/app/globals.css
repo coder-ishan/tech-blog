@@ -5,6 +5,7 @@
 @import '../styles/transitions.css';
 @import '../styles/animations.css';
 @import '../styles/terminal-cards.css';
+@import '../styles/post.css';
 
 :root {
   --background: #ffffff;
